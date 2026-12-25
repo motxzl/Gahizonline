@@ -123,3 +123,26 @@ a{color:inherit}
  .final-section{min-height:510px;padding:78px 19px}.final-logo{width:60px;height:60px}.final-content h2{font-size:29px}
 }
 @media(max-height:720px) and (min-width:801px){.welcome{padding-top:88px;padding-bottom:82px}.welcome-logo{width:108px;height:108px}.welcome-logo img{width:68px;height:68px}.welcome h1{font-size:50px}}
+
+/* FAQ: remove browser blue tap/focus highlight and keep the brand interaction state. */
+.faq-item summary{
+  color:var(--ink);
+  -webkit-tap-highlight-color:transparent;
+  -webkit-appearance:none;
+  appearance:none;
+  outline:none;
+}
+.faq-item summary:focus,
+.faq-item summary:active{
+  color:var(--ink);
+  background:transparent;
+  outline:none;
+}
+.faq-item summary:focus-visible{
+  outline:2px solid rgba(45,203,112,.55);
+  outline-offset:4px;
+  border-radius:10px;
+}
+.faq-item summary span{
+  -webkit-tap-highlight-color:transparent;
+}

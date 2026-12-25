@@ -32,3 +32,61 @@
   .categories-sticky{position:static;top:auto;height:auto;display:block;overflow:visible;padding:0}
   .categories-track{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;transform:none!important}
 }
+
+/* Visual depth and generous rhythm restored without changing the Arabic content. */
+.welcome{padding-top:112px;padding-bottom:112px}
+.welcome-content{max-width:790px}
+.welcome-logo{width:158px;height:158px;margin-bottom:12px}
+.welcome-logo img{width:88px;height:88px;filter:drop-shadow(0 12px 24px rgba(45,203,112,.16))}
+.welcome h1{font-size:clamp(38px,6.5vw,68px);line-height:1.32}
+.welcome-copy{font-size:16px;line-height:2.05}
+.categories-section{background:radial-gradient(ellipse at 50% 25%,#e8f7ed 0,transparent 48%),#fff}
+.category-card{position:relative;overflow:hidden;min-height:230px;border-color:#e1ebe4;box-shadow:0 18px 48px rgba(15,40,24,.065);transition:transform .35s cubic-bezier(.2,.75,.25,1),box-shadow .35s,border-color .35s}
+.category-card::after{content:"";position:absolute;inset:auto -30% -60% -30%;height:120px;background:radial-gradient(ellipse,rgba(45,203,112,.13),transparent 70%);pointer-events:none}
+.category-card:hover{transform:translateY(-7px);border-color:#b9e7ca;box-shadow:0 24px 58px rgba(15,70,35,.12)}
+.category-icon{width:92px;height:92px;border-radius:28px;box-shadow:inset 0 0 0 1px rgba(30,132,73,.04)}
+.category-card h3{font-size:17px}
+.how-section{padding-top:130px;padding-bottom:150px;background:radial-gradient(ellipse at 8% 25%,rgba(45,203,112,.07),transparent 32%),var(--paper)}
+.steps-stack{gap:24px}
+.step-card{min-height:210px;border-radius:28px;box-shadow:0 22px 60px rgba(15,40,24,.075);transition:box-shadow .35s,border-color .35s}
+.step-card:hover{border-color:#bfe7cc;box-shadow:0 28px 70px rgba(15,70,35,.12)}
+.step-number{box-shadow:0 8px 22px rgba(30,132,73,.08)}
+.step-mark{border:1px solid #e4f0e7}
+.shops-section{padding-top:125px;padding-bottom:125px}
+.shops-panel{position:relative;overflow:hidden;min-height:310px;border:1px solid #d9efdf;box-shadow:0 28px 75px rgba(15,70,35,.08)}
+.shops-panel::after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;left:-120px;bottom:-190px;background:radial-gradient(circle,rgba(45,203,112,.17),transparent 70%);pointer-events:none}
+.shops-symbol{box-shadow:0 16px 40px rgba(30,132,73,.1)}
+.trust-section{padding-top:130px;padding-bottom:140px;background:radial-gradient(ellipse at 90% 65%,rgba(45,203,112,.07),transparent 30%),var(--paper)}
+.trust-card{min-height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 16px 42px rgba(15,40,24,.045);transition:transform .3s,box-shadow .3s}
+.trust-card:hover{transform:translateY(-5px);box-shadow:0 24px 54px rgba(15,70,35,.1)}
+.trust-icon{width:70px;height:70px;box-shadow:0 10px 25px rgba(30,132,73,.08)}
+.faq-section{padding-top:130px;padding-bottom:145px}
+.faq-item{transition:background .25s}
+.faq-item[open]{background:linear-gradient(90deg,transparent,#f4fbf6,transparent)}
+.final-section{min-height:620px;background:radial-gradient(circle at 18% 85%,rgba(45,203,112,.13),transparent 30%),radial-gradient(circle at 82% 12%,rgba(45,203,112,.12),transparent 28%),linear-gradient(145deg,#062417,#0A3524)}
+.js [data-reveal]{opacity:0;transform:translate3d(0,30px,0) scale(.985);filter:blur(3px);transition:opacity .8s cubic-bezier(.2,.75,.25,1),transform .8s cubic-bezier(.2,.75,.25,1),filter .8s cubic-bezier(.2,.75,.25,1);transition-delay:var(--d,0ms);will-change:opacity,transform,filter}
+.js [data-reveal].is-in{opacity:1;transform:none;filter:blur(0)}
+@media(prefers-reduced-motion:reduce){.js [data-reveal]{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}}
+@media(max-width:800px){
+ .welcome{padding:82px 19px 92px}
+ .welcome-logo{width:120px;height:120px;margin-bottom:4px}
+ .welcome-logo img{width:70px;height:70px}
+ .welcome h1{font-size:clamp(34px,8.4vw,43px);line-height:1.42}
+ .welcome-copy{font-size:12px;line-height:1.95}
+ .categories-section{padding:92px 15px 88px}
+ .categories-track{gap:13px}
+ .category-card{min-height:205px;padding:20px 9px;border-radius:20px}
+ .category-icon{width:68px;height:68px;border-radius:20px}
+ .category-icon svg{width:40px;height:40px}
+ .category-card h3{font-size:13px;line-height:1.6}
+ .how-section{padding:100px 16px 115px}
+ .steps-stack{gap:16px}
+ .step-card,.step-card:nth-child(n){min-height:205px;padding:23px 15px}
+ .shops-section{padding:92px 16px}
+ .shops-panel{min-height:0;padding:34px 20px 38px}
+ .trust-section{padding:100px 16px 115px}
+ .trust-card{min-height:110px;padding:22px 16px;display:grid;grid-template-columns:52px 1fr;column-gap:13px;text-align:right;align-items:center}
+ .trust-icon{grid-row:span 2;width:48px;height:48px;margin:0}
+ .faq-section{padding:100px 16px 120px}
+ .final-section{min-height:540px;padding:86px 19px}
+}

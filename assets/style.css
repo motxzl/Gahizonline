@@ -296,3 +296,81 @@ a{color:inherit}
   .pill-primary:before{display:none}
   .category-icon{transition:none}
 }
+
+
+/* Refined premium pass: editorial spacing, restrained surfaces, and precise states. */
+:root{
+  --line-premium:rgba(20,91,48,.12);
+  --surface-shadow:0 24px 64px rgba(7,43,23,.065);
+}
+html{scroll-padding-top:92px}
+.site-header{padding-inline:clamp(22px,7vw,100px)}
+.header-link{font-size:12px;letter-spacing:.1px}
+.welcome-content{max-width:850px}
+.welcome h1{max-width:760px;line-height:1.38}
+.welcome-copy{max-width:650px;font-size:15px;line-height:2.15}
+.welcome-logo{margin-bottom:13px}
+.scroll-cue{letter-spacing:.25px}
+.section-heading{margin-bottom:58px}
+.section-heading>p:last-child{font-size:14px;line-height:2.05}
+.how-section,.trust-section,.faq-section{
+  background-image:
+    radial-gradient(ellipse at 50% 0%,rgba(45,203,112,.055),transparent 36%);
+}
+.how-section:before,.trust-section:before,.faq-section:before{
+  content:"";position:absolute;top:0;left:50%;width:min(76%,920px);height:1px;
+  transform:translateX(-50%);
+  background:linear-gradient(90deg,transparent,rgba(30,132,73,.18),transparent);
+  pointer-events:none;
+}
+.category-card{
+  min-height:250px;
+  border-radius:28px;
+  box-shadow:0 18px 48px rgba(8,45,24,.06),inset 0 1px 0 rgba(255,255,255,.98);
+}
+.category-card h3{letter-spacing:-.15px}
+.category-icon{width:92px;height:92px;border-radius:29px}
+.step-card{
+  min-height:232px;
+  border-radius:30px;
+  padding:36px 40px;
+  box-shadow:0 24px 62px rgba(8,45,24,.065),inset 0 1px 0 rgba(255,255,255,.98);
+}
+.step-copy h3{font-size:22px;letter-spacing:-.35px}
+.step-copy p{max-width:520px;line-height:2.05}
+.shops-section{
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(45,203,112,.045),transparent 48%),
+    #fff;
+}
+.shops-panel{min-height:370px;border-radius:38px}
+.shops-copy h2{font-size:clamp(34px,4vw,42px)}
+.trust-card{min-height:260px;border-radius:30px}
+.trust-card h3{letter-spacing:-.25px}
+.faq-list{gap:15px}
+.faq-item{border-radius:21px;padding-inline:24px}
+.faq-item summary{min-height:82px;font-size:16px}
+.faq-item p{padding-inline:2px;line-height:2.1}
+.final-section{min-height:660px}
+.final-content{max-width:760px}
+.site-footer{min-height:76px;display:grid;place-items:center}
+.site-footer p{font-size:12px;letter-spacing:.15px}
+@media(max-width:800px){
+  html{scroll-padding-top:72px}
+  .site-header{padding-inline:17px}
+  .welcome-copy{font-size:12px;line-height:2}
+  .section-heading{margin-bottom:38px}
+  .category-card{min-height:188px;border-radius:22px}
+  .category-icon{width:70px;height:70px;border-radius:21px}
+  .step-card,.step-card:nth-child(n){min-height:184px;padding:22px 15px;border-radius:22px}
+  .step-copy h3{font-size:15px}
+  .shops-panel{min-height:0;border-radius:27px}
+  .trust-card{min-height:122px;border-radius:22px}
+  .faq-list{gap:11px}
+  .faq-item{border-radius:17px;padding-inline:15px}
+  .faq-item summary{min-height:72px;font-size:13px}
+  .final-section{min-height:530px}
+}
+@media(prefers-reduced-motion:reduce){
+  .category-card,.step-card,.trust-card,.faq-item,.pill{transition:none!important}
+}

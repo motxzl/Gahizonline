@@ -1,6 +1,9 @@
 (() => {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isMobile = () => window.matchMedia('(max-width: 800px)').matches;
+  const updateHeader = () => document.querySelector('.site-nav')?.classList.toggle('is-scrolled', window.scrollY > 40);
+  window.addEventListener('scroll', updateHeader, {passive:true});
+  window.addEventListener('load', updateHeader, {once:true});
   const revealStatic = () => {
     document.querySelectorAll('.hero-logo,.hero-eyebrow,.line-mask>span,.hero-subtitle,.text-link,.phone,.float-note,.dashboard,.wa-bubble,.faq-item,.cta-logo').forEach(el => {el.style.opacity = '1';el.style.transform = 'none';});
     document.querySelectorAll('.manifesto-line').forEach(el => {el.style.opacity='1';el.style.color='#f5f8f5';});

@@ -419,7 +419,7 @@ html{scroll-padding-top:92px}
 .step-card:hover:after,.trust-card:hover:after,.faq-item:hover:after{
   opacity:1;transform:translate3d(35%,0,0);
 }
-.step-card,.trust-card,.faq-item{position:relative;isolation:isolate}
+.step-card{isolation:isolate}.trust-card,.faq-item{position:relative;isolation:isolate}
 .step-card>* ,.trust-card>* ,.faq-item>*{position:relative;z-index:1}
 @media(max-width:800px){
   .white-canvas:after{width:110vw;right:-52%;top:4%;opacity:.0}

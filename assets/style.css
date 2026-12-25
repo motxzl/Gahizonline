@@ -451,6 +451,7 @@ html{scroll-padding-top:92px}
   .welcome .cta-row{justify-content:flex-start;margin-inline:0}
   .welcome .support-line,.welcome .free-line{text-align:right}
   .market-orbit{
+    display:block!important;
     grid-column:2;grid-row:1;position:relative;align-self:center;justify-self:center;
     width:min(39vw,490px);aspect-ratio:1;margin-top:20px;isolation:isolate;
     filter:drop-shadow(0 30px 55px rgba(0,0,0,.2));
@@ -502,7 +503,7 @@ html{scroll-padding-top:92px}
 @keyframes core-float{0%,100%{translate:0 0}50%{translate:0 -9px}}
 @keyframes core-pulse{0%,100%{transform:scale(.96);opacity:.5}50%{transform:scale(1.05);opacity:1}}
 @keyframes chip-hover{0%,100%{translate:0 0}50%{translate:0 -7px}}
-@media(max-width:1099px){.market-orbit{display:none}}
+@media(max-width:1099px){.market-orbit{display:none!important}}
 @media(prefers-reduced-motion:reduce){
   .orbit-one,.market-core,.market-core-glow,.orbit-chip{animation:none!important}
 }

@@ -52,7 +52,7 @@
       .fromTo('.faq-item',{y:28,opacity:0},{y:0,opacity:1,duration:.8,stagger:.16});
     gsap.timeline({scrollTrigger:{trigger:'.final-cta',start:'top top',end:()=>isMobile()?'+=45%':'+=65%',pin:true,scrub:1}})
       .to('.cta-logo',{opacity:1,scale:1,duration:.8})
-      .fromTo('.big-whatsapp',{scale:.94,opacity:.7},{scale:1.035,opacity:1,duration:.8,yoyo:true,repeat:1},.2)
+      .fromTo('.big-whatsapp',{scale:.94,opacity:1},{scale:1.035,opacity:1,duration:.8,yoyo:true,repeat:1},.2)
       .fromTo('.closing-line',{y:15,opacity:0},{y:0,opacity:1,duration:.7},.35);
     ScrollTrigger.refresh();
   };

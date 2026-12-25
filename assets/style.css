@@ -432,3 +432,77 @@ html{scroll-padding-top:92px}
   .white-canvas .section-heading:after{transform:none;transition:none}
   .step-card:after,.trust-card:after,.faq-item:after{display:none}
 }
+
+
+/* Desktop signature moment: the local-market orbit */
+@media(min-width:1100px) and (prefers-reduced-motion:no-preference){
+  .welcome{
+    display:grid;grid-template-columns:minmax(0,1.08fr) minmax(390px,.92fr);
+    column-gap:clamp(28px,4vw,72px);padding-inline:clamp(5vw,7.5vw,118px);
+  }
+  .welcome-content{
+    grid-column:1;grid-row:1;width:100%;max-width:760px;margin-inline-start:0;
+    text-align:right;align-items:flex-start;
+  }
+  .welcome-logo{width:132px;height:132px;margin:0 0 8px}
+  .welcome-logo img{width:76px;height:76px}
+  .welcome h1{max-width:690px;font-size:clamp(43px,4.5vw,62px)}
+  .welcome-copy{max-width:610px;margin-inline:0;text-align:right}
+  .welcome .cta-row{justify-content:flex-start;margin-inline:0}
+  .welcome .support-line,.welcome .free-line{text-align:right}
+  .market-orbit{
+    grid-column:2;grid-row:1;position:relative;align-self:center;justify-self:center;
+    width:min(39vw,490px);aspect-ratio:1;margin-top:20px;isolation:isolate;
+    filter:drop-shadow(0 30px 55px rgba(0,0,0,.2));
+  }
+  .market-orbit:before{
+    content:"";position:absolute;inset:12%;border-radius:50%;
+    background:radial-gradient(circle,rgba(45,203,112,.17),rgba(45,203,112,.035) 48%,transparent 72%);
+    filter:blur(8px);z-index:-1;
+  }
+  .orbit{position:absolute;border:1px solid rgba(151,235,178,.2);border-radius:50%;inset:8%;transform:rotate(-18deg)}
+  .orbit-one{inset:5% 13%;border-style:dashed;animation:orbit-turn 42s linear infinite}
+  .orbit-two{inset:17% 1%;transform:rotate(58deg);border-color:rgba(151,235,178,.12)}
+  .market-core{
+    position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    width:43%;aspect-ratio:1;border:1px solid rgba(163,239,187,.3);border-radius:34%;
+    background:linear-gradient(145deg,rgba(22,92,57,.96),rgba(4,35,21,.98));
+    box-shadow:0 22px 70px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.12),0 0 65px rgba(45,203,112,.12);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;color:#a9f0c2;
+    animation:core-float 6s ease-in-out infinite;
+  }
+  .market-core-glow{position:absolute;inset:-12%;border:1px solid rgba(45,203,112,.14);border-radius:38%;animation:core-pulse 4s ease-in-out infinite}
+  .market-core svg{width:27%;height:auto;margin-bottom:8px;filter:drop-shadow(0 5px 14px rgba(45,203,112,.2))}
+  .market-core strong{font-size:clamp(15px,1.35vw,19px);font-weight:900;color:#f1fff5}
+  .market-core small{margin-top:3px;font-size:clamp(8px,.75vw,10px);color:#a9cbb6}
+  .orbit-chip{
+    position:absolute;z-index:2;display:flex;align-items:center;gap:10px;min-width:150px;
+    padding:11px 15px;border:1px solid rgba(166,235,187,.2);border-radius:17px;
+    background:linear-gradient(145deg,rgba(19,69,44,.94),rgba(5,36,22,.96));
+    box-shadow:0 14px 38px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.07);
+    backdrop-filter:blur(14px);color:#f4fff7;
+    animation:chip-hover 5.5s ease-in-out infinite;
+  }
+  .orbit-chip b,.orbit-chip small{display:block;white-space:nowrap}
+  .orbit-chip b{font-size:12px;font-weight:900}
+  .orbit-chip small{margin-top:1px;color:#9dc4ab;font-size:9px}
+  .chip-icon{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:11px;
+    background:rgba(45,203,112,.13);border:1px solid rgba(45,203,112,.2);color:#8be8aa;font-size:20px}
+  .chip-grocery{top:12%;right:2%;animation-delay:-1s}
+  .chip-food{top:26%;left:-2%;animation-delay:-2.2s}
+  .chip-pharmacy{bottom:21%;right:-3%;animation-delay:-3.1s}
+  .chip-books{bottom:8%;left:8%;animation-delay:-.5s}
+  .orbit-caption{
+    position:absolute;bottom:-2%;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;
+    color:#a7cbb4;font-size:10px;white-space:nowrap;letter-spacing:.2px
+  }
+  .orbit-caption i{width:6px;height:6px;border-radius:50%;background:var(--bright);box-shadow:0 0 13px var(--bright)}
+}
+@keyframes orbit-turn{to{transform:rotate(342deg)}}
+@keyframes core-float{0%,100%{translate:0 0}50%{translate:0 -9px}}
+@keyframes core-pulse{0%,100%{transform:scale(.96);opacity:.5}50%{transform:scale(1.05);opacity:1}}
+@keyframes chip-hover{0%,100%{translate:0 0}50%{translate:0 -7px}}
+@media(max-width:1099px){.market-orbit{display:none}}
+@media(prefers-reduced-motion:reduce){
+  .orbit-one,.market-core,.market-core-glow,.orbit-chip{animation:none!important}
+}

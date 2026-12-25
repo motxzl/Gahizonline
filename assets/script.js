@@ -1,4 +1,16 @@
 (() => {
+  const staggerGroups = [
+    ['.category-card', 65],
+    ['.step-card', 110],
+    ['.trust-card', 90],
+    ['.faq-item', 55]
+  ];
+  staggerGroups.forEach(([selector, gap]) => {
+    document.querySelectorAll(selector).forEach((el, index) => {
+      if (!el.style.getPropertyValue('--d')) el.style.setProperty('--d', (index * gap) + 'ms');
+    });
+  });
+
   const els = document.querySelectorAll('[data-reveal]');
   if (!('IntersectionObserver' in window)) {
     els.forEach(e => e.classList.add('is-in'));

@@ -374,3 +374,61 @@ html{scroll-padding-top:92px}
 @media(prefers-reduced-motion:reduce){
   .category-card,.step-card,.trust-card,.faq-item,.pill{transition:none!important}
 }
+
+
+/* Cinematic motion for the light sections */
+.white-canvas{isolation:isolate}
+.white-canvas>*{position:relative;z-index:1}
+.white-canvas:after{
+  content:"";position:absolute;z-index:0;pointer-events:none;
+  width:min(72vw,760px);aspect-ratio:1;border-radius:50%;
+  top:12%;right:-34%;
+  background:radial-gradient(circle,rgba(45,203,112,.115) 0%,rgba(45,203,112,.045) 34%,transparent 69%);
+  opacity:0;transform:translate3d(0,55px,0) scale(.82);
+  transition:opacity 1.2s ease,transform 1.5s cubic-bezier(.16,1,.3,1);
+}
+.white-canvas.is-active:after{
+  opacity:1;transform:translate3d(0,0,0) scale(1);
+  animation:canvas-drift 17s ease-in-out 1.5s infinite alternate;
+}
+@keyframes canvas-drift{
+  0%{transform:translate3d(0,0,0) scale(1)}
+  100%{transform:translate3d(-34px,28px,0) scale(1.09)}
+}
+.white-canvas .section-heading:after{
+  transform:scaleX(.08);transform-origin:center;
+  transition:transform 1s cubic-bezier(.16,1,.3,1);
+}
+.white-canvas.is-active .section-heading:after{transform:scaleX(1)}
+.js [data-reveal]{
+  transform:translate3d(0,52px,0) scale(.965) rotateX(3deg);
+  transform-origin:50% 100%;
+  filter:blur(5px);
+  transition-property:opacity,transform,filter;
+  transition-duration:1s;
+  transition-timing-function:cubic-bezier(.16,1,.3,1);
+}
+.js [data-reveal].is-in{transform:translate3d(0,0,0) scale(1) rotateX(0);filter:blur(0)}
+.category-card,.step-card,.trust-card,.faq-item{backface-visibility:hidden}
+.step-card:after,.trust-card:after,.faq-item:after{
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(115deg,transparent 18%,rgba(45,203,112,.095) 48%,transparent 76%);
+  opacity:0;transform:translate3d(-35%,0,0);
+  transition:opacity .7s ease,transform 1s cubic-bezier(.16,1,.3,1);
+}
+.step-card:hover:after,.trust-card:hover:after,.faq-item:hover:after{
+  opacity:1;transform:translate3d(35%,0,0);
+}
+.step-card,.trust-card,.faq-item{position:relative;isolation:isolate}
+.step-card>* ,.trust-card>* ,.faq-item>*{position:relative;z-index:1}
+@media(max-width:800px){
+  .white-canvas:after{width:110vw;right:-52%;top:4%;opacity:.0}
+  .white-canvas.is-active:after{opacity:.72}
+  .js [data-reveal]{transform:translate3d(0,34px,0) scale(.98);filter:blur(3px)}
+  .js [data-reveal].is-in{transform:none;filter:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .white-canvas:after,.white-canvas.is-active:after{animation:none!important;transition:none!important;opacity:.35;transform:none}
+  .white-canvas .section-heading:after{transform:none;transition:none}
+  .step-card:after,.trust-card:after,.faq-item:after{display:none}
+}

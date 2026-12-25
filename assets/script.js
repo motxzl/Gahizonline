@@ -22,18 +22,18 @@
       .to('.note-top',{opacity:1,y:0,duration:.6},.45)
       .to('.note-bottom',{opacity:1,y:0,duration:.6},.58)
       .to('.orb-one',{x:35,y:-25,scale:1.12,duration:1},0);
-    gsap.timeline({scrollTrigger:{trigger:'.manifesto',start:'top top',end:'+=170%',pin:true,scrub:1}})
+    gsap.timeline({scrollTrigger:{trigger:'.manifesto',start:'top top',end:()=>isMobile()?'+=100%':'+=170%',pin:true,scrub:1}})
       .fromTo('.manifesto-line',{y:35,opacity:.12},{y:0,opacity:1,duration:.75,stagger:.35})
       .to('.manifesto-line:not(:last-child)',{opacity:.16,duration:.45,stagger:.25},'>-.1');
     if(!isMobile()){
       const cards=gsap.utils.toArray('.step-card');
       const stepTl=gsap.timeline({scrollTrigger:{trigger:'.how',start:'top top',end:'+=160%',pin:true,scrub:1}});
-      cards.forEach((card,i)=>{if(i===0)stepTl.fromTo(card,{y:90,scale:.82,rotation:7,opacity:0},{y:0,scale:1,rotation:0,opacity:1,duration:1});else stepTl.fromTo(card,{y:130,scale:.78,rotation:i===1?-7:7,opacity:0},{y:i===1?14:28,scale:i===1?.94:.88,rotation:0,opacity:1,duration:1});});
+      cards.forEach((card,i)=>{if(i===0)stepTl.fromTo(card,{y:90,scale:.82,rotation:7,opacity:0},{y:0,scale:1,rotation:0,opacity:1,duration:1});else stepTl.fromTo(card,{y:130,scale:.78,rotation:i===1?-7:7,opacity:0},{y:i===1?14:28,scale:i===1?.94:.88,rotation:0,opacity:1,duration:1});const counter={value:0};const number=card.querySelector('.step-number');stepTl.to(counter,{value:Number(number.dataset.count),duration:.8,onUpdate:()=>{number.textContent=String(Math.round(counter.value)).padStart(2,'0');}},'<');});
       stepTl.to('.steps-progress span',{scaleX:1,duration:.6},0);
     } else {
       gsap.from('.step-card',{scrollTrigger:{trigger:'.steps-stage',start:'top 85%'},y:35,opacity:0,duration:.8,stagger:.12});
     }
-    gsap.timeline({scrollTrigger:{trigger:'.shops',start:'top top',end:'+=110%',pin:true,scrub:1}})
+    gsap.timeline({scrollTrigger:{trigger:'.shops',start:'top top',end:()=>isMobile()?'+=70%':'+=110%',pin:true,scrub:1}})
       .to('.dashboard',{x:0,opacity:1,duration:.9})
       .to('.bar-chart i',{scaleY:1,duration:.8,stagger:.08},.25)
       .to('.wa-bubble',{opacity:1,scale:1,duration:.55},.58);

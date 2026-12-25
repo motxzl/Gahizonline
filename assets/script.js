@@ -25,6 +25,27 @@
     revealItems.forEach(el => observer.observe(el));
   }
 
+
+  // Bring each bright section to life as it enters the viewport.
+  const animatedSections = document.querySelectorAll(
+    '.categories-section,.how-section,.shops-section,.trust-section,.faq-section'
+  );
+  if ('IntersectionObserver' in window) {
+    const sectionObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('white-canvas','is-active');
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -8% 0px' });
+    animatedSections.forEach(section => {
+      section.classList.add('white-canvas');
+      sectionObserver.observe(section);
+    });
+  } else {
+    animatedSections.forEach(section => section.classList.add('white-canvas','is-active'));
+  }
+
   const section = document.querySelector('.categories-section');
   const track = document.querySelector('.categories-track');
   const desktop = window.matchMedia('(min-width:801px)');

@@ -3,7 +3,9 @@
     ['.category-card', 65],
     ['.step-card', 110],
     ['.trust-card', 90],
-    ['.faq-item', 55]
+    ['.faq-item', 85],
+    ['.section-heading', 100],
+    ['.shops-copy', 120]
   ];
   staggerGroups.forEach(([selector, gap]) => {
     document.querySelectorAll(selector).forEach((el, index) => {

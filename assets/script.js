@@ -12,7 +12,7 @@
     if (reduced || !window.gsap || !window.ScrollTrigger) { revealStatic(); return; }
     gsap.registerPlugin(ScrollTrigger);
     gsap.defaults({ease:'power3.out'});
-    const hero = gsap.timeline({scrollTrigger:{trigger:'.hero',start:'top top',end:'+=105%',scrub:1}});
+    const hero = gsap.timeline({scrollTrigger:{trigger:'.hero',start:'top top',end:()=>isMobile()?'+=65%':'+=105%',pin:true,scrub:1}});
     hero.to('.hero-logo',{opacity:1,scale:1,duration:.8},0)
       .to('.hero-eyebrow',{opacity:1,duration:.6},.12)
       .to('.line-mask>span',{y:'0%',duration:.85,stagger:.08},.18)
@@ -45,9 +45,12 @@
     } else {
       gsap.from('.category-card',{scrollTrigger:{trigger:'.category-track',start:'top 85%'},y:25,opacity:0,duration:.65,stagger:.1});
     }
-    gsap.from('.faq-item',{scrollTrigger:{trigger:'.faq-list',start:'top 78%'},y:28,opacity:0,duration:.75,stagger:.12});
-    gsap.to('.cta-logo',{opacity:1,scale:1,duration:.8,scrollTrigger:{trigger:'.final-cta',start:'top 75%'}});
-    gsap.to('.big-whatsapp',{scale:1.035,duration:1.1,yoyo:true,repeat:-1,ease:'sine.inOut',scrollTrigger:{trigger:'.final-cta',start:'top 70%',end:'bottom bottom',toggleActions:'play pause resume pause'}});
+    gsap.timeline({scrollTrigger:{trigger:'.faq',start:'top top',end:()=>isMobile()?'+=55%':'+=85%',pin:true,scrub:1}})
+      .fromTo('.faq-item',{y:28,opacity:0},{y:0,opacity:1,duration:.8,stagger:.16});
+    gsap.timeline({scrollTrigger:{trigger:'.final-cta',start:'top top',end:()=>isMobile()?'+=45%':'+=65%',pin:true,scrub:1}})
+      .to('.cta-logo',{opacity:1,scale:1,duration:.8})
+      .fromTo('.big-whatsapp',{scale:.94,opacity:.7},{scale:1.035,opacity:1,duration:.8,yoyo:true,repeat:1},.2)
+      .fromTo('.closing-line',{y:15,opacity:0},{y:0,opacity:1,duration:.7},.35);
     ScrollTrigger.refresh();
   };
   window.addEventListener('load',init,{once:true});
